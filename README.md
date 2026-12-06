@@ -2,7 +2,7 @@
 
 MSF 8615 Derivatives, Villanova University · Team: Shane Gorman, Aidan Shay
 
-**Live app:** [\[Streamlit link, once deployed\]](https://shane-aidan-lev-etf.streamlit.app/)
+**Live app:** https://shane-aidan-lev-etf.streamlit.app/
 
 The app to run and grade is `lev_etf_app.py`, which is the companion to our class presentation on
 leveraged single-stock ETFs.
