@@ -1,12 +1,13 @@
 # Leveraged Single-Stock ETF Explorer
 
-Companion app to the "Leveraged Single-Stock ETFs" presentation (Shane Gorman & Aiden Shay).
+Companion app to the "Leveraged Single-Stock ETFs" presentation (Shane Gorman & Aidan Shay).
 Models a 2x (or 1.5x, -1x, -2x) single-stock fund as a total return swap that resets every day.
 
 ## Files
 - `lev_etf.py`: the math (one-day swap settlement, rebalancing, price paths, many-path simulation)
 - `lev_etf_app.py`: the Streamlit app
 - `tests/test_lev_etf.py`: 8 tests that reproduce the numbers on slides 3, 4 and 6
+- `tests/test_lev_etf_checks.py`: 29 further checks (hand calculations, closed forms, identities, invalid inputs)
 
 ## Run it (VS Code terminal, with `(.venv)` showing)
 ```
@@ -21,7 +22,7 @@ streamlit run lev_etf_app.py
 2. **A price path.** Choppy, trending, or random stock path. Compares the fund to the stock and to
    "L x the stock's return," and charts the swap notional and the daily rebalancing trades.
 3. **Trend vs. volatility.** Simulates many paths of the same stock to show how often the daily reset
-   costs the fund, and how drag grows with leverage x volatility squared.
+   costs the fund, and how drag grows with L x (L - 1) / 2 x volatility squared.
 
 ## How the model works
 - Investor money (NAV) sits in T-bills earning SOFR.
