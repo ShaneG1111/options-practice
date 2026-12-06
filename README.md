@@ -2,7 +2,7 @@
 
 MSF 8615 Derivatives, Villanova University · Team: Shane Gorman, Aidan Shay
 
-**Live app:** [Streamlit link, once deployed]
+**Live app:** [\[Streamlit link, once deployed\]](https://shane-aidan-lev-etf.streamlit.app/)
 
 The app to run and grade is `lev_etf_app.py`, which is the companion to our class presentation on
 leveraged single-stock ETFs.
@@ -168,8 +168,7 @@ set the direction of the rebalancing trade when the stock barely moves, as a 2x 
 sells about five cents per 100 dollars of NAV.
 
 ## AI use
-We used AI coding tools and logged each use in [`AI_LOG.md`](AI_LOG.md). [Shane: one line on the
-tool used for the original build on Nov. 10.] On Dec. 6 Aidan used Claude (Anthropic) to review the
+We used AI coding tools and logged each use in [`AI_LOG.md`](AI_LOG.md). On Nov. 10 Shane used the Claude app (Anthropic, Claude Opus 5.5) to write the first version of `lev_etf.py`, `lev_etf_app.py` and its tests from our slide deck, plus the swap practice build. On Dec. 6 Aidan used Claude (Anthropic) to review the
 app against the critic instructions, add input validation and on-screen scenario labels, write the
 checks in `tests/test_lev_etf_checks.py` and draft this README, and then had a separate Claude agent
 run the critic again in a fresh session. Both sets of findings and what we did about each one are in
