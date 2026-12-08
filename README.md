@@ -4,6 +4,11 @@ MSF 8615 Derivatives, Villanova University · Team: Shane Gorman, Aidan Shay
 
 **Live app:** https://shane-aidan-lev-etf.streamlit.app/
 
+If the live app is unavailable, screenshots of its three tabs are in `docs/` as a backup:
+[one day](docs/screenshot-tab1-one-day.png), [a price path](docs/screenshot-tab2-price-path.png) and
+[trend vs. volatility](docs/screenshot-tab3-trend-vs-volatility.png). They were captured on Dec. 7,
+2026 from commit 9e479de, at 2x leverage with costs off.
+
 The app to run and grade is `lev_etf_app.py`, which is the companion to our class presentation on
 leveraged single-stock ETFs.
 
@@ -49,6 +54,9 @@ that we chose rather than quoted rates, and the sidebar labels them that way. Th
 scenarios: the choppy path (+5%, -5% alternating for 20 days) and the trending path (+1% a day for
 20 days) come from our slides, while the random paths are simulated, with tab 2 using a seed the
 user can change (default 7) and tab 3 using a fixed seed (42).
+
+The repository contains no market data, licensed data, API keys or other credentials, so nothing in
+it restricts making the repository and the deployed app public.
 
 ## Method
 We model the fund as a total return swap that settles in cash and resets every day. For one day,
