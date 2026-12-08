@@ -95,8 +95,9 @@ normal. In that model the fund's median return over `T` years, with no costs and
 rebalancing, is `exp(L x drift x T - L^2 x vol^2 x T / 2) - 1`, which tab 3 shows beside the
 simulated median.
 
-The mechanics come from our class presentation "Leveraged Single-Stock ETFs", where slides 3, 4 and
-6 hold the worked examples that four of the tests reproduce. The 2x leverage ceiling mentioned in
+The mechanics come from our class presentation "Leveraged Single-Stock ETFs"
+([`docs/Leveraged-Single-Stock-ETFs-slides.pdf`](docs/Leveraged-Single-Stock-ETFs-slides.pdf)),
+where slides 3, 4 and 6 hold the worked examples that four of the tests reproduce. The 2x leverage ceiling mentioned in
 the sidebar is SEC Rule 18f-4, which limits a fund's value-at-risk to 200% of its reference
 portfolio; in late 2025 SEC staff told issuers that proposed 3x and 5x funds do not meet it
 ([etf.com, Dec. 3, 2025](https://www.etf.com/sections/features/sec-says-no-5x-etfs)).
@@ -132,8 +133,8 @@ figures carry sampling noise.
 
 The tests show that the code does the arithmetic of our model correctly, which is a narrower claim
 than saying the model matches how any actual fund behaves, and they make no attempt at the second.
-The slides are not in this repository, so the four slide tests can only be checked against the deck
-itself. Four numbers are also computed in `lev_etf_app.py` and have no test of their own: the "no
+The deck is in `docs/Leveraged-Single-Stock-ETFs-slides.pdf`, so the four slide tests can be checked
+against slides 3, 4 and 6 directly. Four numbers are also computed in `lev_etf_app.py` and have no test of their own: the "no
 reset" line and the gap on tab 2, the share of days the trade follows the stock, and the share of
 paths where the fund trails.
 

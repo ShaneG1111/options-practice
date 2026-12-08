@@ -16,6 +16,7 @@ to explain at the demo.
 | 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Fix the findings: add input validation to `lev_etf.py`, add scenario and assumption labels to `lev_etf_app.py`, write independent checks in `tests/test_lev_etf_checks.py`, fill in `README.md` and update `PLAN.md`. Aidan then asked Claude to make the commit for him from his own GitHub account, through his signed-in browser | Kept all of it. No formula changed: the eight slide tests pass unchanged | Claude ran pytest (41 passed at that point) and viewed the app again in a headless browser with costs on. On Dec. 7 Aidan worked a one-day example by hand during the examiner practice (NAV 100 dollars, 2x, stock -10%: NAV 80 dollars, sell 20 dollars); see section 3 |
 | 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2, as a separate agent with no view of the earlier work | Run the critic again on the changed files, in a fresh session | The nine findings logged in section 2, second review. Claude then fixed them: cost rows and a fourth tile on tab 1, the drag shown as a log return, a closed-form median (`median_fund_return`) on tab 3, six more tests and a corrected README | Claude checked each finding by hand before acting on it, ran pytest (47 passed), ran the app at all four leverage settings with costs on and off without errors, and viewed tabs 1 and 3 in a headless browser. Aidan's own check is the Dec. 7 examiner practice in section 3 |
 | 2026-12-07 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Run the examiner practice by following `.github/agents/examiner.agent.md`, record its report in section 3, and add what the rubric's evidence list still asked for: backup screenshots of the three tabs and a line in the README on what the repository contains | Kept the report, the three screenshots in `docs/` and the README line | Aidan answered the examiner's five questions himself. Claude opened the live app, captured the screenshots from a local run of commit 9e479de and looked at each one |
+| 2026-12-07 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Check our slide deck against the four slide tests and add it to `docs/`, since the examiner noted the slides were not in the repo | Kept: the deck is in `docs/` and the README points to it | Claude read all eight slides. The numbers on slides 3, 4 and 6 match what the four slide tests expect, and the deck has no licensed data |
 
 ## 2. Critic review
 Run the critic agent in a **new chat session**, before each milestone and before the demo. Log every
@@ -86,7 +87,7 @@ Questions and answers (all answered by Aidan):
 
 Team subtotal for criteria 1-6: 83.0 out of 95.
 
-Follow-up after the practice (2026-12-07): the two unfilled notes in section 1 were filled in.
+Follow-up after the practice (2026-12-07): the two unfilled notes in section 1 were filled in, and the slide deck was added to `docs/`.
 
 | Student | GitHub username | Own-account commit link | Criterion 7 (5 or 0) |
 |---|---|---|---|
