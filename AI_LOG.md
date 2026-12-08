@@ -13,8 +13,8 @@ to explain at the demo.
 | 2026-11-10 | Shane | Claude app (Anthropic), Claude Opus 5.5 | First a practice interest rate swap pricer (`swaps.py`, `swap_app.py`, tests) to learn the template; then, from our Leveraged Single-Stock ETFs slide deck, an app that models the fund as a total return swap reset daily (`lev_etf.py`, `lev_etf_app.py`) with tests that reproduce the numbers on slides 3, 4 and 6 | Kept the code as Claude wrote it. After a first run Claude tidied the labels (long or short notional, signs on dollar amounts). I moved the files into the repo and committed them | Claude ran pytest and loaded each tab without errors. I ran pytest on my laptop (10 passed after the swap build, 18 after the ETF build), launched both apps and clicked through the three tabs of `lev_etf_app.py` |
 | 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Read the App Demo assignment on Brightspace, `RUBRIC.md` and the repo, and list what was still missing | A gap list. Nothing in the repo changed | Claude ran pytest (18 passed) and loaded all three apps without errors |
 | 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Review `lev_etf.py`, `lev_etf_app.py` and the tests at commit 15d5c1e by following `.github/agents/critic.agent.md` | The nine findings logged in section 2, first review | Claude recomputed the slide paths, the one-day cost example and a flat-stock year by closed form, compared the drag formula with a simulation, and viewed each tab in a headless browser |
-| 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Fix the findings: add input validation to `lev_etf.py`, add scenario and assumption labels to `lev_etf_app.py`, write independent checks in `tests/test_lev_etf_checks.py`, fill in `README.md` and update `PLAN.md`. Aidan then asked Claude to make the commit for him from his own GitHub account, through his signed-in browser | Kept all of it. No formula changed: the eight slide tests pass unchanged | Claude ran pytest (41 passed at that point) and viewed the app again in a headless browser with costs on. [Aidan: add what you checked yourself, for example rerunning pytest and working the 119.975 example by hand] |
-| 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2, as a separate agent with no view of the earlier work | Run the critic again on the changed files, in a fresh session | The nine findings logged in section 2, second review. Claude then fixed them: cost rows and a fourth tile on tab 1, the drag shown as a log return, a closed-form median (`median_fund_return`) on tab 3, six more tests and a corrected README | Claude checked each finding by hand before acting on it, ran pytest (47 passed), ran the app at all four leverage settings with costs on and off without errors, and viewed tabs 1 and 3 in a headless browser. [Aidan: add what you checked yourself] |
+| 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2 | Fix the findings: add input validation to `lev_etf.py`, add scenario and assumption labels to `lev_etf_app.py`, write independent checks in `tests/test_lev_etf_checks.py`, fill in `README.md` and update `PLAN.md`. Aidan then asked Claude to make the commit for him from his own GitHub account, through his signed-in browser | Kept all of it. No formula changed: the eight slide tests pass unchanged | Claude ran pytest (41 passed at that point) and viewed the app again in a headless browser with costs on. On Dec. 7 Aidan worked a one-day example by hand during the examiner practice (NAV 100 dollars, 2x, stock -10%: NAV 80 dollars, sell 20 dollars); see section 3 |
+| 2026-12-06 | Aidan | Claude app (Anthropic), Claude Fable 5.2, as a separate agent with no view of the earlier work | Run the critic again on the changed files, in a fresh session | The nine findings logged in section 2, second review. Claude then fixed them: cost rows and a fourth tile on tab 1, the drag shown as a log return, a closed-form median (`median_fund_return`) on tab 3, six more tests and a corrected README | Claude checked each finding by hand before acting on it, ran pytest (47 passed), ran the app at all four leverage settings with costs on and off without errors, and viewed tabs 1 and 3 in a headless browser. Aidan's own check is the Dec. 7 examiner practice in section 3 |
 
 ## 2. Critic review
 Run the critic agent in a **new chat session**, before each milestone and before the demo. Log every
@@ -57,22 +57,42 @@ Checked in the second review and found correct: the one-day example with costs i
 Before the demo, run the examiner agent with `RUBRIC.md` and paste its report here. Practice scores
 do not determine grades.
 
-- Date and commit reviewed:
-- Team members (3-5), GitHub usernames, and own-commit links:
+- Date and commit reviewed: 2026-12-07, commit 9c3872e on `main`. The examiner was run in the Claude app (Anthropic, Claude Fable 5.2) by following `.github/agents/examiner.agent.md`.
+- Team members (3-5), GitHub usernames, and own-commit links: Shane Gorman, ShaneG1111, [15d5c1e](https://github.com/ShaneG1111/options-practice/commit/15d5c1e); Aidan Shay, Ashay4719, [b0ca152](https://github.com/ShaneG1111/options-practice/commit/b0ca152). The team told the examiner it has two members; the rubric describes teams of 3-5.
 - Evidence inspected and evidence it could not see:
+  - Inspected: `RUBRIC.md`, `README.md`, `AGENTS.md`, `AI_LOG.md`, `lev_etf.py`, `lev_etf_app.py`, both `tests/test_lev_etf*.py` files and the commit history.
+  - Test output: pytest on commit 9c3872e gave 47 passed. That run was made by Claude outside the examiner role; the examiner itself only reads files.
+  - Live app: https://shane-aidan-lev-etf.streamlit.app/ opened on 2026-12-07 and showed the leveraged ETF app with the Dec. 6 labels. Only the default view of tab 1 was looked at.
+  - Not seen: the slide deck that four tests cite, and the GitHub Actions result for commit 9c3872e.
+  - Limits on this practice run: only Aidan answered questions, so Shane's part of the demo was not practiced. The same Claude session drafted the Dec. 6 changes, so its levels for criteria 1-5 are not an independent opinion.
+
+Questions and answers (all answered by Aidan):
+
+1. **What question does the app answer?** First answer: a predictive tool for gains and losses under scenarios. After one prompt: a 2x holder does not get twice the stock's return over a month, because the fund lags when volatility is high and beats 2x in a steady trend, due to rebalancing. Feedback: correct after prompting; say "scenario", not "predictive", and state the daily reset (buy after up days, sell after down days).
+2. **Walk through one day: NAV 100 dollars, 2x, stock -10%.** Answered that the fund loses 20 dollars, NAV falls to 80 dollars, and it sells 20 dollars to hold 160 dollars, which is 2x the new NAV. Feedback: every number correct; left out the exposure after the move (180 dollars), who pays whom, and the units (dollars; the 10% applies to the 200 dollars notional).
+3. **How do you know the numbers are right?** Described working the number by hand, but used the rebalancing shortcut `L x (L - 1) x r x NAV` as if it were the loss, and did not point to a test. Skipped the follow-up asking for a specific test. Feedback: the loss is `L x r x NAV`; the two agree only at 2x. Be ready to name `test_one_day_with_costs_hand_calculation` (expected NAV 119.975, from a hand calculation in the comment).
+4. **Failure case: 2x fund, stock -60% in a day.** Correctly said the loss is more than the fund has and the NAV would be negative by 20 dollars. Then said the fund would cover the 20 dollars and need new money from investors. Feedback: investors cannot lose more than they put in; the app floors NAV at zero, and the loss beyond that falls on the swap bank, which the app does not model.
+5. **One other limitation and one team decision.** Named the wipeout loss and the open question of who absorbs it, which is a real limitation listed in the README, though the question had asked for a different one. For the decision, said the move slider stops at 30% because these funds are on large, less volatile, more regulated stocks. Feedback: that reason is not in the repo and is not accurate, since single-stock leveraged ETFs are often on volatile names. Use a decision the repo records, such as costs being off by default so the screen matches the slides.
 
 | Criterion | Level | Maximum | Awarded | Evidence and next step |
 |---|---|---|---|---|
-| 1. Finance | | 25 | | |
-| 2. Verification | | 25 | | |
-| 3. Working app | | 10 | | |
-| 4. Data and privacy | | 10 | | |
-| 5. Agent supervision | | 10 | | |
-| 6. Group presentation and demo (practice) | | 15 | | |
+| 1. Finance | 4 | 25 | 25 | The method fits the question; units and sign conventions are stated; observed inputs, assumptions and scenarios are separated; limitations are listed. Next step: be able to say why the drag is quoted as a log return. |
+| 2. Verification | 3 | 25 | 21.25 | 37 tests on the app's formulas with hand calculations, closed forms, simulation checks and invalid inputs; tolerances and limits of the tests are explained. Gaps: the slide deck is not in the repo, and four numbers computed in `lev_etf_app.py` have no test. Next step: add slides 3, 4 and 6 to `docs/`. |
+| 3. Working app | 4 | 10 | 10 | Live app loads and matches the README; inputs and outputs are labeled; impossible inputs raise errors; run instructions are given. Next step: click through all three tabs on the live link before the demo. |
+| 4. Data and privacy | 3 | 10 | 8.5 | No market data; assumptions and scenarios are labeled on screen and in the README. Gap: the README does not say what was shared with AI tools. Next step: add one line stating that no course materials or licensed data were put in the repo. |
+| 5. Agent supervision | 3 | 10 | 8.5 | AI use is disclosed; two critic reviews are logged with fixes and stated disagreements, and versions are identified. Gaps: two notes in section 1 asking Aidan to add what he checked himself are unfilled, and the findings were checked mostly by the AI. Next step: fill those notes with checks actually done by hand. |
+| 6. Group presentation and demo (practice) | 2 | 15 | 9.75 | Explained the broad purpose and got the one-day numbers right, but needed prompting, could not tie a number to a specific test, and made one material error (saying investors would cover a negative NAV). Only one member practiced. Next step: both members rehearse questions 3 to 5 aloud. |
+
+Team subtotal for criteria 1-6: 83.0 out of 95.
+
+Follow-up after the practice (2026-12-07): the two unfilled notes in section 1 were filled in.
 
 | Student | GitHub username | Own-account commit link | Criterion 7 (5 or 0) |
 |---|---|---|---|
-| | | | |
+| Shane Gorman | ShaneG1111 | [15d5c1e](https://github.com/ShaneG1111/options-practice/commit/15d5c1e) | 5 |
+| Aidan Shay | Ashay4719 | [b0ca152](https://github.com/ShaneG1111/options-practice/commit/b0ca152) | 5 |
+
+Practice total for each student: 88.0 out of 100. These scores are practice estimates and the instructor determines grades. This review does not prove that the numbers are correct, that privacy rules were met, or that every student understands the whole app.
 
 Use the level conversion in `RUBRIC.md`. Mark evidence the examiner could not see "not assessed",
 and report a complete total only when every criterion is assessed.
